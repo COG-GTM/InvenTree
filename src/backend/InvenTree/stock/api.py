@@ -1529,7 +1529,14 @@ class StockTrackingList(DataExportViewMixin, ListAPI):
             related_models = model.objects.filter(pk__in=related_model_lookups[key])
 
             # Construct a mapping of pk -> serialized data
-            related_data = {obj.pk: serializer(obj).data for obj in related_models}
+            # (one serializer instance for all objects, so fields are built once)
+            related_models = list(related_models)
+            related_data = {
+                obj.pk: obj_data
+                for obj, obj_data in zip(
+                    related_models, serializer(related_models, many=True).data
+                )
+            }
 
             # Now, update the data with the serialized data
             for item in data:

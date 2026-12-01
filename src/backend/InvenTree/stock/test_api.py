@@ -2224,6 +2224,26 @@ class StockTrackingTest(StockAPITestCase):
                 self.assertIn(key, deltas)
                 self.assertIsNotNone(deltas.get(key, None))
 
+    def test_list_delta_detail(self):
+        """Each delta reference is replaced with the detail of the matching object."""
+        from stock.models import StockLocation
+
+        url = self.get_url()
+        location_ids = set(StockLocation.objects.values_list('pk', flat=True))
+
+        response = self.get(url, {'limit': 200})
+        results = response.data['results']
+        self.assertEqual(len(results), 200)
+
+        for item in results:
+            deltas = item['deltas']
+            location = deltas['location']
+
+            if location in location_ids:
+                self.assertEqual(deltas['location_detail']['pk'], location)
+            else:
+                self.assertIsNone(deltas['location_detail'])
+
 
 class StockAssignTest(StockAPITestCase):
     """Unit tests for the stock assignment API endpoint, where stock items are manually assigned to a customer."""
