@@ -2244,6 +2244,36 @@ class StockTrackingTest(StockAPITestCase):
             else:
                 self.assertIsNone(deltas['location_detail'])
 
+    def test_list_stockitem_delta_detail(self):
+        """Stock item delta references are replaced with stock item details."""
+        import stock.status_codes
+
+        item, *children = StockItem.objects.all()[:4]
+        missing_pk = StockItem.objects.order_by('-pk').first().pk + 1000
+
+        StockItemTracking.objects.bulk_create([
+            StockItemTracking(
+                item=item,
+                tracking_type=stock.status_codes.StockHistoryCode.SPLIT_CHILD_ITEM.value,
+                deltas={'stockitem': pk},
+            )
+            for pk in [*(child.pk for child in children), missing_pk]
+        ])
+
+        response = self.get(self.get_url(), {'item': item.pk, 'limit': 500})
+        details = {
+            entry['deltas']['stockitem']: entry['deltas']['stockitem_detail']
+            for entry in response.data['results']
+            if 'stockitem' in entry['deltas']
+        }
+
+        self.assertEqual(len(details), 4)
+        self.assertIsNone(details[missing_pk])
+
+        for child in children:
+            self.assertEqual(details[child.pk]['pk'], child.pk)
+            self.assertEqual(details[child.pk]['part'], child.part.pk)
+
 
 class StockAssignTest(StockAPITestCase):
     """Unit tests for the stock assignment API endpoint, where stock items are manually assigned to a customer."""
