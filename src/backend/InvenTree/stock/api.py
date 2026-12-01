@@ -1523,6 +1523,9 @@ class StockTrackingList(DataExportViewMixin, ListAPI):
                     related_model_lookups[key].add(deltas[key])
 
         for key in delta_models:
+            if not related_model_lookups[key]:
+                continue
+
             model, serializer = delta_models[key]
 
             # Fetch all related models in one go
