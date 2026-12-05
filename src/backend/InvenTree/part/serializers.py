@@ -811,7 +811,7 @@ class PartSerializer(
 
         queryset = queryset.annotate(
             variant_stock=part_filters.annotate_variant_quantity(
-                variant_query, reference='quantity'
+                variant_query, reference='quantity', part_reference=''
             )
         )
 
