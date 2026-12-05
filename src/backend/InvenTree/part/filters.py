@@ -322,7 +322,7 @@ def annotate_variant_quantity(
             **{f'{part_reference}rght__gt': F(f'{part_reference}lft') + 1},
             then=quantity,
         ),
-        default=Value(0.0),
+        default=Value(0),
         output_field=FloatField(),
     )
 
