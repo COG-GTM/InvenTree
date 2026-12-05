@@ -291,14 +291,18 @@ def variant_stock_query(reference: str = '', filter: Optional[Q] = None) -> Quer
     ).filter(stock_filter)
 
 
-def annotate_variant_quantity(subquery: Q, reference: str = 'quantity') -> QuerySet:
+def annotate_variant_quantity(
+    subquery: Q, reference: str = 'quantity', part_reference: Optional[str] = None
+) -> QuerySet:
     """Create a subquery annotation for all variant part stock items on the given parent query.
 
     Args:
         subquery: A 'variant_stock_query' Q object
         reference: The relationship reference of the variant stock items from the current queryset
+        part_reference: If provided, the relationship reference of the parent part from the current queryset (e.g. '' or 'sub_part__').
+            Parts without variants (rght == lft + 1 in the tree) then return 0 without running the subquery.
     """
-    return Coalesce(
+    quantity = Coalesce(
         Subquery(
             subquery.annotate(
                 total=Func(F(reference), function='SUM', output_field=FloatField())
@@ -307,6 +311,18 @@ def annotate_variant_quantity(subquery: Q, reference: str = 'quantity') -> Query
             .order_by()
         ),
         0,
+        output_field=FloatField(),
+    )
+
+    if part_reference is None:
+        return quantity
+
+    return Case(
+        When(
+            **{f'{part_reference}rght__gt': F(f'{part_reference}lft') + 1},
+            then=quantity,
+        ),
+        default=Value(0),
         output_field=FloatField(),
     )
 
@@ -440,12 +456,16 @@ def annotate_bom_item_can_build(queryset: QuerySet, reference: str = '') -> Quer
     vq = variant_stock_query(reference=sub_part_ref)
 
     queryset = queryset.alias(
-        variant_stock_total=annotate_variant_quantity(vq, reference='quantity'),
+        variant_stock_total=annotate_variant_quantity(
+            vq, reference='quantity', part_reference=sub_part_ref
+        ),
         variant_bo_allocations=annotate_variant_quantity(
-            vq, reference='sales_order_allocations__quantity'
+            vq,
+            reference='sales_order_allocations__quantity',
+            part_reference=sub_part_ref,
         ),
         variant_so_allocations=annotate_variant_quantity(
-            vq, reference='allocations__quantity'
+            vq, reference='allocations__quantity', part_reference=sub_part_ref
         ),
     )
 
