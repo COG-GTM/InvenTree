@@ -1765,60 +1765,69 @@
     argparse "~1.0.9"
     string-argv "~0.3.1"
 
-"@sentry-internal/browser-utils@10.9.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/browser-utils/-/browser-utils-10.9.0.tgz#b98c4095356493c132a86d2e6680b7c704976309"
-  integrity sha512-TqTFvD4jw8uq4uYTrQAZvQx7iz7eZzHjMBaiuPj5v9nt9nfb5SZU+EOV49aaSdNspf0UF+meq1xLDWaHY5Ogug==
+"@sentry/browser-utils@10.78.3":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/browser-utils/-/browser-utils-10.78.3.tgz#9f80ecd9530e25dd29b9a9d18b35b2f41641b5d8"
+  integrity sha512-sfmCMqpyu0+B3InCUp75G/DNFYzdcmbGf5GXDJvxN9uKzRNFYVU0g9l9uwfg3PlCzFl1oA2Ea3DqMrT4VEoGqQ==
   dependencies:
-    "@sentry/core" "10.9.0"
+    "@sentry/conventions" "^0.16.0"
+    "@sentry/core" "10.78.3"
 
-"@sentry-internal/feedback@10.9.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/feedback/-/feedback-10.9.0.tgz#25ee2a899cd234dd39987d1bb226e3165acef449"
-  integrity sha512-OuvzxMqIv9QO+8tFZHCCFbqN/5K9ThmG6wVhWQfTXtpLbDttDAwY1EWAjFgOv78McimUdUtsPw1VSsZBje2aIg==
+"@sentry/browser@10.78.3":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/browser/-/browser-10.78.3.tgz#eee731f3a09bd6696235f8e32258a7f98077ed07"
+  integrity sha512-vP7bTdsX9vf1syw8IIUiRUAoz1DgF9TgJJmQjRjeJ/GcIyaznWe8qxSzY8AElBuEh1Ars478DfZS1eZRLsZoCQ==
   dependencies:
-    "@sentry/core" "10.9.0"
+    "@sentry/browser-utils" "10.78.3"
+    "@sentry/conventions" "^0.16.0"
+    "@sentry/core" "10.78.3"
+    "@sentry/feedback" "10.78.3"
+    "@sentry/replay" "10.78.3"
+    "@sentry/replay-canvas" "10.78.3"
 
-"@sentry-internal/replay-canvas@10.9.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/replay-canvas/-/replay-canvas-10.9.0.tgz#9953e852c443e7b9e883d7632d376626436deb66"
-  integrity sha512-eUsu3MnfgISIiLLAw1zckZSlW2b0hwM+JsM44DnH1ymHULDY7oX4syv0u/YzptFEJOvJMgsuxI0HKLmQCZ3dzw==
+"@sentry/conventions@^0.16.0":
+  version "0.16.0"
+  resolved "https://registry.yarnpkg.com/@sentry/conventions/-/conventions-0.16.0.tgz#3b58d15714cf44dca1518496c00749eec5525009"
+  integrity sha512-fO9PLmHdVURcSPUpWCItWAtgKiMwGdJHbovoSEyLplX5sxs2ugvI4CBPTrkkgqhObnZOD0CnWBKDzSVQYBKEyQ==
+
+"@sentry/core@10.78.3":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-10.78.3.tgz#81654c538453b03f62d05b9b3e35dff814d76fb8"
+  integrity sha512-tV91Zhin3NvpRM39SJheHjSTXw98uhan/bLEkA3Ox9smMr65eg/E0ODa62b8O2pV9tKOuitXDGO6IIS9JnP2Hw==
   dependencies:
-    "@sentry-internal/replay" "10.9.0"
-    "@sentry/core" "10.9.0"
+    "@sentry/conventions" "^0.16.0"
 
-"@sentry-internal/replay@10.9.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/replay/-/replay-10.9.0.tgz#05f85dc252433b945da6c3c759a625bd702e886e"
-  integrity sha512-D8y13BPaFUxliaxJ9yOKzl89WM+jzhG/awC1bssa5JvMcLPqAh7nWOWFneOG5CqvppKsf//rotNjywPGncATPw==
+"@sentry/feedback@10.78.3":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/feedback/-/feedback-10.78.3.tgz#d985ba8d894b6ce3d990c21e2e98f64e8cfa46dc"
+  integrity sha512-WnlsgcBFyYZUKrskEKyGEe2rPX2Ns4MDi99GDAUQrj0opVgO69qxfzHj2x9Q0tUiSV/mYSjVhTIXAFSZLAc23A==
   dependencies:
-    "@sentry-internal/browser-utils" "10.9.0"
-    "@sentry/core" "10.9.0"
+    "@sentry/core" "10.78.3"
 
-"@sentry/browser@10.9.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry/browser/-/browser-10.9.0.tgz#7365f04ad4b6569ccc4904eeb4991a5fdb294d71"
-  integrity sha512-Z/fHYCv0v4pGsHvsYorVdlz/NPEYa2I3XaDTD+NedQToyE9Y4cCIZ4QS0JFCpa8oToSvbDvJ6awLvPQF+gC1Mw==
+"@sentry/react@^10.78.0":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/react/-/react-10.78.3.tgz#e762a3500ca7e18b2485697a30146fcc5b3a6b5a"
+  integrity sha512-g1UbshpTy4sGOJNjBH+VYTm3zjzOJIcARqarlVKnRO7vJ6CTVL5JiLGeHBdJMrGQQbVG10RNez1X0eVBEugHsA==
   dependencies:
-    "@sentry-internal/browser-utils" "10.9.0"
-    "@sentry-internal/feedback" "10.9.0"
-    "@sentry-internal/replay" "10.9.0"
-    "@sentry-internal/replay-canvas" "10.9.0"
-    "@sentry/core" "10.9.0"
+    "@sentry/browser" "10.78.3"
+    "@sentry/conventions" "^0.16.0"
+    "@sentry/core" "10.78.3"
 
-"@sentry/core@10.9.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-10.9.0.tgz#d3db841695a80aab732b68ec492f49b8fe97e277"
-  integrity sha512-beuwWUTk7yKPNTIntG6aMye+7FIslWrdd2DJ9tnl3jwHvUk1k3IZ0B4NrDuLQr2xqvqL8q2NStUD6yXg0/nLyw==
-
-"@sentry/react@^10.7.0":
-  version "10.9.0"
-  resolved "https://registry.yarnpkg.com/@sentry/react/-/react-10.9.0.tgz#e3970513b130bf9014deddc00dd1d759808986b5"
-  integrity sha512-+wcx378va6l9+yrEXc5DWfqREQdHZmV1B9RMTuqxbcCLZUTTSReWnqQaLAaLwKHVdq0YSBwSzze2SUHABB18bQ==
+"@sentry/replay-canvas@10.78.3":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/replay-canvas/-/replay-canvas-10.78.3.tgz#d43582ee8dce2b2611734939b32cecf7985fcd3a"
+  integrity sha512-VRZ3TvmPdTQDwXfMFBVEnazLWcu839n7MOfyGnt0at+j4TKI7GsSV0hehyedIGKbKfUwx51RhmgMVFFSkxX+4g==
   dependencies:
-    "@sentry/browser" "10.9.0"
-    "@sentry/core" "10.9.0"
-    hoist-non-react-statics "^3.3.2"
+    "@sentry/core" "10.78.3"
+    "@sentry/replay" "10.78.3"
+
+"@sentry/replay@10.78.3":
+  version "10.78.3"
+  resolved "https://registry.yarnpkg.com/@sentry/replay/-/replay-10.78.3.tgz#f677d0cea1fa86f2771760a020f935fde32e17c1"
+  integrity sha512-P2hndKzP23pzXiMyy5B/2b+h+ijbaocm+SLVzlwhXpD0KteNHJ8RIFEYCuhyRK04myFRrVkq4c8rMwQJnUZV+w==
+  dependencies:
+    "@sentry/browser-utils" "10.78.3"
+    "@sentry/core" "10.78.3"
 
 "@sinclair/typebox@^0.27.8":
   version "0.27.8"
@@ -3459,7 +3468,7 @@ he@^1.2.0:
   resolved "https://registry.npmjs.org/he/-/he-1.2.0.tgz"
   integrity sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==
 
-hoist-non-react-statics@^3.3.1, hoist-non-react-statics@^3.3.2:
+hoist-non-react-statics@^3.3.1:
   version "3.3.2"
   resolved "https://registry.npmjs.org/hoist-non-react-statics/-/hoist-non-react-statics-3.3.2.tgz"
   integrity sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==
